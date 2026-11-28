@@ -71,3 +71,4 @@ Equipo: ing_cluade_pro · Anfitrión (dueño del fork): Diego Alejandro Miranda 
 |---|---|---|
 | 25 nov. 2026 | Se llenó el contrato | No lo subimos el 18 de noviembre; lo dejamos escrito antes de programar el cambio propio |
 | 25 nov. 2026 | Sección 5: el conteo por `tipo_zona` y `nivel_lluvia` se hace en Snowflake, no en Athena; sección 4: lo de Newark se confirma con silver | La tabla del equipo no existe en Athena (esquema fijo), y la cifra de Newark del Taller 1 venía de otra tabla |
+| 28 nov. 2026 | La respuesta agrega la comparación por mismo día de la semana (consulta 4.4 de `conciliacion.sql`); la consulta 1.2 clasifica bronze directo, sin deduplicar por `_hash_fila` | Los días con lluvia y los secos no tenían la misma mezcla de días de la semana; y la versión con hash superaba el límite de 1 GB de Athena (la corrida oficial dejó un solo lote, así que no hay copias que quitar) |
