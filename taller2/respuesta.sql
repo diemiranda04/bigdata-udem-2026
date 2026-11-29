@@ -32,6 +32,20 @@ GROUP BY TIPO_ZONA
 ORDER BY TIPO_ZONA;
 
 -- Lectura: la hipótesis se sostiene si DIF_PCT de «resto» es mayor que la de «aeropuerto».
--- Resultado: <pegar>
--- Cifra final: <«Con lluvia, los viajes diarios del resto cambian X % y los de los aeropuertos
--- Y %», con el n de días de cada grupo>
+-- Resultado (cuenta del anfitrión, corrida del 28 nov., limite = todos):
+--   TIPO_ZONA   DIAS_LLUVIA  DIAS_SECOS  PROM_LLUVIA  PROM_SECO  DIF_PCT
+--   aeropuerto  14           17          23241        23108      0.6
+--   resto       14           17          624784       599107     4.3
+-- Captura: evidencia/06_respuesta.png
+--
+-- Cifra final: en enero de 2024, en los días con lluvia (1 mm o más) los viajes diarios que salen
+-- del resto de la ciudad fueron 4,3 % más que en los días secos, y los que salen de JFK y LaGuardia
+-- solo 0,6 % más (14 días con lluvia y 17 secos). En la comparación simple la hipótesis se
+-- sostiene.
+--
+-- Pero no se puede confirmar: al comparar el mismo día de la semana (consulta 4.4 de
+-- conciliacion.sql) el resultado se invierte (aeropuerto +6,1 %, resto +1,5 %), porque los días
+-- con lluvia tuvieron 3 viernes y el festivo del 15 de enero, y los secos 4 lunes y el 1 de enero.
+-- Con un solo mes y de 1 a 4 días por día de la semana, la diferencia está dentro de lo que mueve
+-- el calendario: se reportan las dos cifras y la conclusión es que enero no alcanza para separar
+-- el efecto de la lluvia.
